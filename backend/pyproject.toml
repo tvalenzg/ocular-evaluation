@@ -1,0 +1,40 @@
+[project]
+name = "app"
+version = "0.1.0"
+description = "Agent Pipeline — Hexagonal LangGraph DAG microservice"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+   "fastapi>=0.135.3",
+   "httpx>=0.28.1",
+   "langchain>=1.2.15",
+   "langchain-core>=1.2.28",
+   "langchain-openai>=1.1.12",
+   "langfuse>=4.2.0",
+   "langgraph>=1.1.6",
+   "numpy>=2.4.4",
+   "pydantic>=2.12.5",
+   "pydantic-settings>=2.13.1",
+   "python-multipart>=0.0.26",
+   "scikit-learn>=1.8.0",
+   "uvicorn>=0.44.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9.3",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: requires external services (Azure OpenAI). Run with: pytest -m integration",
+]
+addopts = "-m 'not integration'"

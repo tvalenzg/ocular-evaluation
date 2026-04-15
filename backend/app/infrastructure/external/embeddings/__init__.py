@@ -1,0 +1,1 @@
+"""Azure OpenAI embeddings adapter."""
